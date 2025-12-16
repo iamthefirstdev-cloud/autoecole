@@ -1,0 +1,540 @@
+.headerWrapper {
+    position: fixed;
+    top: 30px;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    /* Stacks Pill (1) and Satellite (2) */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    pointer-events: none;
+    gap: 0;
+}
+
+/* Satellite System (Hanging Module) */
+.satelliteWrapper {
+    display: flex;
+    align-items: center;
+    pointer-events: auto;
+    animation: slideDownSatellite 0.5s ease-out;
+    order: 2;
+    /* Below Pill */
+    flex-direction: column-reverse;
+    /* Connector top, Icon bottom */
+    margin-top: -2px;
+    /* Overlap */
+}
+
+/* Vertical Connector */
+.connector {
+    width: 4px;
+    height: 15px;
+    background: rgba(40, 40, 40, 0.85);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    top: 1px;
+}
+
+.satellite {
+    padding: 12px 24px;
+    border-radius: 99px;
+    background: rgba(40, 40, 40, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s, background 0.2s;
+    z-index: 2;
+    text-decoration: none;
+}
+
+.satelliteText {
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.satellite:hover {
+    transform: scale(1.1);
+    background: rgba(60, 60, 60, 0.95);
+}
+
+.pill {
+    pointer-events: auto;
+    background: rgba(40, 40, 40, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    color: white;
+    min-width: 600px;
+    /* Increased Width for Desktop */
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: hidden;
+    order: 1;
+    /* Top */
+    z-index: 10;
+}
+
+@keyframes slideDownSatellite {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.pillOpen {
+    border-radius: 24px;
+    background: rgba(30, 30, 30, 0.95);
+}
+
+.pillScrolling {
+    background: rgba(40, 40, 40, 0.4);
+    /* Much more transparent */
+    backdrop-filter: blur(4px);
+    /* Less blur */
+    transform: scale(0.98);
+    /* Subtle shrink */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.satelliteScrolling .satellite {
+    background: rgba(40, 40, 40, 0.4);
+    backdrop-filter: blur(4px);
+}
+
+.satelliteScrolling .connector {
+    opacity: 0.5;
+}
+
+/* Header Bar Layout */
+.headerBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    width: 100%;
+    cursor: pointer;
+}
+
+.dropdownNav {
+    width: 100%;
+    padding: 0 12px;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navOpen {
+    max-height: 400px;
+    opacity: 1;
+    padding-bottom: 12px;
+}
+
+.navList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 10px;
+}
+
+.navItem {
+    padding: 10px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    text-align: center;
+}
+
+.navItem:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.navLabel {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.navItem:hover .navLabel {
+    color: white;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.left {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    /* Never shrink */
+}
+
+.headerLogo {
+    height: 48px;
+    width: auto;
+    transition: height 0.3s ease;
+}
+
+.starIcon {
+    color: white;
+}
+
+.center {
+    flex-grow: 1;
+    text-align: center;
+    min-width: 0;
+    /* Crucial for text truncation in Flexbox */
+    padding: 0 10px;
+    /* spacing from sides */
+}
+
+.text {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* Smart truncation on small screens */
+    display: block;
+}
+
+.right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    /* Never shrink buttons */
+}
+
+.separator {
+    width: 1px;
+    height: 16px;
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.chevron,
+.menuIcon {
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.chevron:hover,
+.menuIcon:hover {
+    opacity: 1;
+}
+
+/* Satellite adjustment (Hanging) */
+.satelliteWrapper {
+    display: flex;
+    align-items: center;
+    pointer-events: auto;
+    animation: slideDownSatellite 0.5s ease-out;
+    order: 2;
+    flex-direction: column-reverse;
+    margin-top: -2px;
+}
+
+.pillRegistration {
+    border-radius: 24px;
+    background: rgba(20, 20, 20, 0.98);
+    width: 90vw;
+    max-width: 500px;
+    min-height: 300px;
+    padding: 20px;
+}
+
+.inscriptionBtn {
+    background: #CCFF00;
+    /* Neon Lime to match */
+    color: black;
+    border: 2px solid black;
+    padding: 6px 16px;
+    border-radius: 99px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+    text-transform: uppercase;
+    box-shadow: 2px 2px 0px #000;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.inscriptionBtn:hover {
+    transform: scale(1.05);
+}
+
+.promoBadge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    font-size: 1rem;
+    background: #FF4444;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: bounce 1s ease-in-out infinite;
+    box-shadow: 0 2px 8px rgba(255, 68, 68, 0.4);
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-3px) scale(1.1);
+    }
+}
+
+/* ... existing iconButton ... */
+
+/* Simplified Responsive Logic */
+.desktopOnly {
+    display: none !important;
+    /* Removed separate desktop elements */
+}
+
+.mobileOnly {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .pill {
+        min-width: unset;
+        width: 90%;
+    }
+
+    .mobileOnly {
+        display: block;
+    }
+}
+
+/* Menu CTA */
+.menuCtaWrapper {
+    padding: 10px 0 20px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.inscriptionBtnMenu {
+    background: #CCFF00;
+    color: black;
+    border: 2px solid black;
+    padding: 10px 32px;
+    border-radius: 99px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+    text-transform: uppercase;
+    box-shadow: 2px 2px 0px #000;
+    width: 80%;
+    /* Prominent width in menu */
+    text-align: center;
+}
+
+.inscriptionBtnMenu:hover {
+    transform: scale(1.05);
+}
+
+.iconButton {
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.iconButton:hover {
+    opacity: 1;
+}
+
+.registrationContent {
+    width: 100%;
+    color: white;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.regHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.regHeader h2 {
+    font-size: 1.25rem;
+    margin: 0;
+}
+
+.closeBtn {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.regBody {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.regOptions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.optionBtn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s;
+}
+
+.optionBtn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.selectedOption {
+    background: rgba(204, 255, 0, 0.2) !important;
+    border-color: #CCFF00 !important;
+    color: #CCFF00 !important;
+    font-weight: 600;
+}
+
+.promoBtn {
+    background: linear-gradient(135deg, #CCFF00 0%, #a8d600 100%);
+    color: black;
+    font-weight: 700;
+    border: 2px solid #CCFF00;
+}
+
+.promoBtn:hover {
+    background: linear-gradient(135deg, #a8d600 0%, #CCFF00 100%);
+    transform: scale(1.02);
+}
+
+.whatsappWrapper {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.whatsappBtn {
+    margin-top: 10px;
+    width: 100%;
+    background: #25D366;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 600px) {
+    .headerWrapper {
+        top: 20px;
+    }
+
+    .pill {
+        padding: 10px 16px;
+        min-width: auto;
+        width: 90%;
+        gap: 12px;
+    }
+
+    .text {
+        font-size: 0.8rem;
+    }
+
+    .headerLogo {
+        height: 32px;
+        /* Smaller logo on mobile */
+    }
+
+    .headerBar {
+        padding: 8px 16px;
+        /* Reduced bar padding */
+    }
+
+    .inscriptionBtn {
+        padding: 6px 12px;
+        font-size: 0.75rem;
+    }
+}

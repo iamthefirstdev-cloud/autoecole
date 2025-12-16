@@ -1,0 +1,132 @@
+.container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #CCFF00;
+    /* Neon Lime/Yellow from reference */
+    border: 3px solid #000;
+    border-radius: 999px;
+    /* Pill shape */
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 4px 4px 0px #000;
+    /* Graphic shadow */
+    z-index: 1000;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transform-origin: right bottom;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    max-width: 90vw;
+}
+
+.container:hover {
+    transform: scale(1.02) translateY(-2px);
+    box-shadow: 6px 6px 0px #000;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.subtext {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #000;
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
+}
+
+.title {
+    font-family: 'Inter', sans-serif;
+    /* Ensure bold sans */
+    font-size: 1.5rem;
+    line-height: 1;
+    font-weight: 900;
+    color: #000;
+    text-transform: uppercase;
+    font-style: italic;
+    margin: 0;
+}
+
+.arrow {
+    font-size: 1.5rem;
+    color: #000;
+    font-weight: bold;
+}
+
+.closeBtn {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: #FF5630;
+    color: white;
+    border: 2px solid #000;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.5) translate(-100px, 100px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translate(0, 0);
+    }
+}
+
+@keyframes slideUpMobile {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        left: 20px;
+        right: 20px;
+        bottom: 90px;
+        /* High enough to clear steering wheel/footer */
+        width: auto;
+        max-width: none;
+        justify-content: space-between;
+        transform: none;
+        animation: slideUpMobile 0.5s ease-out;
+        box-shadow: 4px 4px 0px #000;
+    }
+
+    .container:hover {
+        transform: none;
+        box-shadow: 4px 4px 0px #000;
+    }
+
+    .title {
+        font-size: 1.1rem;
+    }
+
+    .subtext {
+        font-size: 0.7rem;
+    }
+}

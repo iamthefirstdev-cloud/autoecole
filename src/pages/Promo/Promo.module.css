@@ -1,0 +1,153 @@
+.promoPage {
+    min-height: 100vh;
+    padding: 120px 0 60px;
+    background-color: var(--color-bg-white);
+    color: var(--color-text-body);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.title {
+    font-size: 3rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--color-text-heading);
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--color-text-light);
+    margin-bottom: 3rem;
+}
+
+.promoGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.promoCard {
+    background: var(--color-bg-subtle);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    /* Light border */
+    border-radius: 20px;
+    padding: 2rem;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: var(--shadow-md);
+}
+
+.promoCard:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.featured {
+    border: 2px solid var(--color-primary);
+    box-shadow: 0 10px 30px rgba(255, 86, 48, 0.15);
+    /* Primary color shadow */
+    background: white;
+}
+
+.badge {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    background: var(--color-primary);
+    color: white;
+    /* Text color on primary background */
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.promoCard h3 {
+    font-size: 1.5rem;
+    margin: 1.5rem 0 1rem;
+    color: var(--color-text-heading);
+}
+
+.oldPrice {
+    text-decoration: line-through;
+    color: var(--color-text-light);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.newPrice {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    margin-bottom: 1.5rem;
+}
+
+.features {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+}
+
+.features li {
+    padding: 0.5rem 0;
+    color: var(--color-text-body);
+    font-size: 0.95rem;
+}
+
+.ctaBtn {
+    width: 100%;
+    background: var(--color-text-heading);
+    /* Dark button for contrast */
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    margin-top: 1rem;
+}
+
+.featured .ctaBtn {
+    background: var(--color-primary);
+    color: white;
+}
+
+.ctaBtn:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+.urgency {
+    text-align: center;
+    padding: 1.5rem;
+    background: rgba(255, 86, 48, 0.1);
+    /* Primary color tint */
+    border: 1px solid rgba(255, 86, 48, 0.2);
+    border-radius: 12px;
+}
+
+.urgency p {
+    color: var(--color-primary);
+    font-weight: 600;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 2rem;
+    }
+
+    .promoGrid {
+        grid-template-columns: 1fr;
+    }
+}

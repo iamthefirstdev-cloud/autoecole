@@ -1,0 +1,225 @@
+.container {
+    padding-top: 140px;
+    /* Space for header + satellite */
+    padding-bottom: 80px;
+    min-height: 100vh;
+    background-color: #f8f9fa;
+    display: flex;
+    justify-content: center;
+}
+
+.wrapper {
+    max-width: 1000px;
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+}
+
+.pageTitle {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* Course Grid */
+.courseGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.courseCard {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    transition: transform 0.2s;
+}
+
+.courseCard:hover {
+    transform: translateY(-5px);
+}
+
+.courseCard h3 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.moduleCount {
+    background: #f0f0f0;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: #555;
+    font-weight: 600;
+}
+
+.accessBtn {
+    margin-top: auto;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #eee;
+    background: transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.accessBtn:hover {
+    background: #f9f9f9;
+}
+
+/* Results Section */
+.resultsSection {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.sectionTitle {
+    margin-bottom: 10px;
+}
+
+.formHint {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.searchBox {
+    display: flex;
+    gap: 10px;
+    max-width: 500px;
+    margin: 0 auto 40px auto;
+}
+
+.input {
+    flex: 1;
+    padding: 12px 20px;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input:focus {
+    border-color: #CCFF00;
+}
+
+.searchBtn {
+    background: black;
+    color: white;
+    border: none;
+    padding: 0 25px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.searchBtn:hover {
+    opacity: 0.9;
+}
+
+.resultsDisplay {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.resultCard {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-align: left;
+}
+
+.iconBox {
+    background: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.resContent {
+    display: flex;
+    flex-direction: column;
+}
+
+.resContent span {
+    font-size: 0.8rem;
+    color: #666;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.resContent strong {
+    font-size: 1.1rem;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding-top: 100px;
+        /* Reduce top padding on mobile */
+        padding-bottom: 40px;
+    }
+
+    .wrapper {
+        width: 95%;
+        /* Use more width on mobile */
+        gap: 40px;
+    }
+
+    .pageTitle {
+        font-size: 1.8rem;
+    }
+
+    .resultsDisplay {
+        grid-template-columns: 1fr;
+    }
+
+    .searchBox {
+        flex-direction: column;
+    }
+
+    .searchBtn {
+        height: 50px;
+        justify-content: center;
+    }
+}
